@@ -4,6 +4,10 @@ All notable changes to this package are documented here, newest first.
 
 ## [Unreleased]
 
+## [1.1.0]
+
+- Requires `postiefs/laravel-sso` 1.1: the panel's sign-out honours `SSO_LOGOUT_FROM_PORTAL`.
+
 ## [1.0.0]
 
 - `SsoPlugin` for Filament 3, 4 and 5 panels on Laravel 11, 12 and 13.

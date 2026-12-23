@@ -47,6 +47,13 @@ it('returns to the portal when a portal session signs out', function () {
     $this->post('/admin/logout')->assertRedirect('https://portal.example.com');
 });
 
+it('also signs out of the portal when asked to', function () {
+    config()->set('postiefs-sso.logout_from_portal', true);
+    $this->get('/sso/callback?sso_token='.LaunchToken::make());
+
+    $this->post('/admin/logout')->assertRedirect(rtrim((string) config('postiefs-sso.public_url'), '/').'/auth/logout');
+});
+
 it('signs a local login out to the panel login page as before', function () {
     $this->actingAs(User::query()->forceCreate(['name' => 'Local', 'email' => 'local@example.com', 'password' => 'x']));
 

@@ -11,7 +11,7 @@ adds, to that panel:
 | A **Sign in with Microsoft 365** button below the login form | render hook `AUTH_LOGIN_FORM_AFTER`; the password form stays |
 | The portal's session rules on every panel request, Livewire updates included | `EnsureSsoSession` as persistent auth middleware |
 | The browser guard on every page: deadline timer, heartbeat, Livewire 401 hook | render hook `BODY_END` |
-| Signing out of a portal session returns to the launchpad | binds Filament's `LogoutResponse` contract |
+| Signing out of a portal session returns to the launchpad (`SSO_LOGOUT_FROM_PORTAL=true` also ends the portal session) | binds Filament's `LogoutResponse` contract |
 | Landing on the panel after the callback | registers the panel as the core package's home URL |
 
 A user who signs in with a password has no portal session, so none of the session rules touch them, and signing out sends

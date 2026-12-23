@@ -6,9 +6,9 @@ use Filament\Facades\Filament;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Livewire\Features\SupportRedirects\Redirector;
-use Postiefs\Sso\Contracts\PortalClient;
 use Postiefs\Sso\Events\SsoSessionEnded;
 use Postiefs\Sso\SsoSession;
+use Postiefs\Sso\Support\SignOutUrl;
 
 /**
  * The sign-out response, shared by the Filament 3 and the Filament 4/5 contract: signing out of a portal session returns
@@ -24,7 +24,7 @@ trait ReturnsToPortal
         if (app(SsoSession::class)->signedOut()) {
             event(new SsoSessionEnded(null, 'logout'));
 
-            return redirect()->away(app(PortalClient::class)->portalUrl());
+            return redirect()->away(app(SignOutUrl::class)->get());
         }
 
         return redirect()->to(Filament::getLoginUrl());
