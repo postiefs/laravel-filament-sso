@@ -17,5 +17,10 @@ jobs:
         with:
           php-version: ${{ matrix.php }}
           coverage: none
+      # Every Filament release still requires openspout 4, all flagged by GHSA-84qc-g7hh-cwgg. Ignored for this test
+      # install only, so Composer can resolve. Remove once Filament allows a fixed openspout.
+      - run: |
+          jq '.config.policy.advisories["ignore-id"] = ["PKSA-fzw3-cjhk-3239"]' composer.json > composer.ci.json
+          mv composer.ci.json composer.json
       - run: composer update --prefer-dist --no-interaction --no-progress
       - run: vendor/bin/pest
